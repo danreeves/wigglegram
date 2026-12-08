@@ -15,3 +15,9 @@ In **Preview**, adjust the frame duration, export size, and looping before expor
 `npm test` checks playback sequences, sizing, undo history, and actual encoded GIF timing, order, and loop metadata.
 
 The sample uses a photograph by Luca Bravo on [Unsplash](https://unsplash.com/photos/body-of-water-near-mountain-during-daytime-zAjdgNXsMeg). Its four frames use small offsets to demonstrate movement.
+
+## Deploy to GitHub Pages
+
+In the repository's **Settings → Pages**, select **GitHub Actions** as the source. Push to `main` to run the tests, build the app, and deploy it. You can also start **Deploy to GitHub Pages** from the **Actions** tab.
+
+The site is available at https://danreeves.github.io/wigglegram/. The workflow sets the asset path from the Pages configuration, so local development still works at the root URL.

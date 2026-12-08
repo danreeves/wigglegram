@@ -87,9 +87,10 @@ function App() {
 
   useEffect(() => {
     let active = true;
-    loadImage('/alpine.jpg').then((image) => {
+    const source = `${import.meta.env.BASE_URL}alpine.jpg`;
+    loadImage(source).then((image) => {
       if (!active) return;
-      const sample = [-9, -3, 3, 9].map((x, index) => makeFrame(image, `Lakeside_${pad(index + 1)}.jpg`, '/alpine.jpg', { x, y: index % 2 ? 1 : -1, scale: 1.04 }));
+      const sample = [-9, -3, 3, 9].map((x, index) => makeFrame(image, `Lakeside_${pad(index + 1)}.jpg`, source, { x, y: index % 2 ? 1 : -1, scale: 1.04 }));
       // Never replace an upload that finishes while the sample is loading.
       if (history.getSnapshot().value.frames.length) return;
       history.reset({ ...initialProject, frames: sample });
